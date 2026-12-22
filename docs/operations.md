@@ -52,7 +52,7 @@ The wrapper stops at the first failure and exits non-zero, naming the step:
 2. **Backup**: a full backup of our schemas. **If it fails, nothing else runs.**
 3. **Migrations**: pending files in `db/migrations/` are applied, each in its own transaction.
 4. **Merge**: `gh pr merge --merge`, pinned to the head commit preflight checked, so a late push can't sneak in.
-5. **Hosts**: waits up to 15 minutes for the `Vercel` and `Forge - @forge/mcp` commit statuses on the merge commit to succeed. Railway reports success even when it skips a build because nothing in `forge-mcp/` changed.
+5. **Hosts**: waits up to 15 minutes for the `Vercel` and `Forge - @forge/mcp` commit statuses on the merge commit to succeed. Railway reports success even when it skips a build because no [watched path](../forge-mcp/README.md#build--deploy-railway) changed.
 6. **Health**: polls `GET /health` until it answers `{"status":"ok"}`, for up to 2 minutes.
 7. **Smoke test**: confirms an unauthenticated `/mcp` request gets `401`, then connects as an authenticated MCP client, checks the core tools are registered, and calls `list_projects`. Read-only, so it leaves nothing on the board.
 

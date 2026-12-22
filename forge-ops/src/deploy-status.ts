@@ -12,7 +12,7 @@ export interface DeployVerdict {
 /**
  * Decide whether the hosts have finished deploying a commit, from the
  * statuses Vercel and Railway post to GitHub. Railway posts one even when it
- * skips a build because nothing in forge-mcp changed, so waiting on it never
+ * skips a build because no watched path changed, so waiting on it never
  * hangs on a UI-only merge.
  *
  * Contexts that are not in `required` are ignored. A required context that

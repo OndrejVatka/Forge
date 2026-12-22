@@ -35,7 +35,7 @@ Two write paths, one database. Your agent writes through the MCP server; you wri
 
 ## Prerequisites
 
-- **Node.js 20+** (`.nvmrc` pins 20) and npm 10+
+- **Node.js 22** (pinned in `.nvmrc` and `engines`) and npm 10+
 - A **[Supabase](https://supabase.com)** account — the free tier is plenty
 - **[Claude Code](https://claude.com/claude-code)** or another MCP-capable client
 - For deployment: a **[Railway](https://railway.app)** account (MCP server) and a **[Vercel](https://vercel.com)** account (web UI). Both have free tiers.
@@ -124,12 +124,13 @@ Then ask Claude Code to `list_projects`. If you get your project back, the loop 
 
 ### MCP server → Railway
 
-Railway picks up [`railway.json`](railway.json) and [`nixpacks.toml`](nixpacks.toml) automatically.
+Railway builds with Railpack. The build and deploy settings live on the service, not in this repo: Railway stops reading `railway.json` on 2027-01-01.
 
 1. Create a project from your GitHub repo.
 2. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `FORGE_API_KEY` under **Variables**. Generate a **fresh** `FORGE_API_KEY` here rather than reusing your local one — production shouldn't share a secret with a file on your laptop.
-3. Deploy. The healthcheck at `/health` should go green.
-4. Re-point Claude Code at the deployed URL, using the key you just set in Railway:
+3. Under **Settings**, enter the values from [the service settings table](forge-mcp/README.md#build--deploy-railway).
+4. Deploy. The healthcheck at `/health` should go green.
+5. Re-point Claude Code at the deployed URL, using the key you just set in Railway:
 
 ```bash
 claude mcp remove forge
