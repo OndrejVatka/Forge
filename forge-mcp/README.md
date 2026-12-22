@@ -75,7 +75,7 @@ These settings are stored on the Railway service (**Settings** in the dashboard)
 | Restart policy | On failure, 10 retries |
 | Watch paths | `/forge-mcp/**`, `/forge-shared/**`, `/package.json`, `/package-lock.json` |
 
-Railpack takes the Node version from `engines.node` in the root `package.json`. `forge-shared` is watched because its code is bundled into the server.
+Railpack takes the Node version from `.nvmrc`; keep it in step with `engines.node` in the root `package.json`. `forge-shared` is watched because its code is bundled into the server.
 
 ## Architecture notes
 
