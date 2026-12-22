@@ -10,7 +10,7 @@ Small things — typos, broken links, obvious bugs — just send the PR.
 
 ## Setting up
 
-You'll need Node 20+ and your own Supabase project. The [README](README.md#setup) covers the full setup; the short version:
+You'll need Node 22 and your own Supabase project. The [README](README.md#setup) covers the full setup; the short version:
 
 ```bash
 git clone https://github.com/OndrejVatka/Forge.git

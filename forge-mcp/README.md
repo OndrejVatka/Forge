@@ -61,7 +61,21 @@ At least one key must be set. The key a request presents resolves to an agent id
 
 ## Build & deploy (Railway)
 
-`npm run build` bundles to `dist/index.js` with tsup (the `@forge/shared` workspace is inlined, so only external deps are needed at runtime). Deployment is driven by [`../railway.json`](../railway.json): build with `npm ci && npm run build --workspace @forge/mcp`, start with `node forge-mcp/dist/index.js`, healthcheck `/health`. Set the env vars in the Railway dashboard.
+`npm run build` bundles to `dist/index.js` with tsup (the `@forge/shared` workspace is inlined, so only external deps are needed at runtime). Set the env vars in the Railway dashboard.
+
+These settings are stored on the Railway service (**Settings** in the dashboard). Nothing in the repo overrides them, so update this table when you change one:
+
+| Setting | Value |
+|---|---|
+| Builder | Railpack |
+| Root directory | `/` |
+| Build command | `npm run build --workspace=@forge/mcp` |
+| Start command | `node forge-mcp/dist/index.js` |
+| Healthcheck path | `/health` |
+| Restart policy | On failure, 10 retries |
+| Watch paths | `/forge-mcp/**`, `/forge-shared/**`, `/package.json`, `/package-lock.json` |
+
+Railpack takes the Node version from `.nvmrc`; keep it in step with `engines.node` in the root `package.json`. `forge-shared` is watched because its code is bundled into the server.
 
 ## Architecture notes
 
